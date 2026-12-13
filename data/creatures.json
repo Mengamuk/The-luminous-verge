@@ -1,0 +1,1110 @@
+{
+  "_doc": "Each creature has its own behaviour (ai.rules), actions, resist table, status resistances and loot. resist: multiplier on incoming damage by type (<1 resists, >1 weak). Hidden from the player until discovered. AI rules are evaluated top-to-bottom; the first rule whose 'when' holds is used.",
+  "mossback": {
+    "name": "Mossback",
+    "threat": "very_low",
+    "tier": 1,
+    "portrait": "mossback",
+    "tagline": "A shy, shaggy shell-beast the size of a sofa cushion.",
+    "intro": "A mound of moss shifts, and two small, worried eyes look up at you.",
+    "disposition": "wary",
+    "tags": [
+      "beast"
+    ],
+    "stats": {
+      "hp": 14,
+      "basePower": 2,
+      "might": 2,
+      "grit": 3,
+      "agility": 3,
+      "wits": 2,
+      "nerve": 4,
+      "accuracy": -0.1,
+      "evasion": 0,
+      "defence": 1
+    },
+    "resist": {
+      "blunt": 0.6,
+      "sharp": 1.0,
+      "heat": 1.6,
+      "sonic": 1.2,
+      "spore": 1.0
+    },
+    "statusResist": {
+      "soothed": 1.2
+    },
+    "actions": {
+      "nudge": {
+        "name": "Nudge",
+        "kind": "attack",
+        "target": "enemy",
+        "damageType": "blunt",
+        "power": 0.5,
+        "text": "{actor} shoulders {target} apologetically."
+      },
+      "curl": {
+        "name": "Curl Up",
+        "kind": "special",
+        "target": "self",
+        "selfStatus": [
+          {
+            "id": "curled",
+            "duration": 2
+          }
+        ],
+        "text": "{actor} tucks itself into a tight, mossy ball.",
+        "telegraph": "tucks its feet in"
+      },
+      "fret": {
+        "name": "Fret",
+        "kind": "special",
+        "target": "self",
+        "text": "{actor} sniffs the air and trembles."
+      }
+    },
+    "ai": {
+      "rules": [
+        {
+          "when": {
+            "hpBelow": 0.6
+          },
+          "do": {
+            "pick": [
+              {
+                "flee": true,
+                "w": 6
+              },
+              {
+                "action": "curl",
+                "w": 3
+              }
+            ]
+          }
+        },
+        {
+          "when": {
+            "round": 1,
+            "notProvoked": true
+          },
+          "do": {
+            "pick": [
+              {
+                "flee": true,
+                "w": 5
+              },
+              {
+                "action": "fret",
+                "w": 4
+              }
+            ]
+          }
+        },
+        {
+          "when": {
+            "provoked": true,
+            "hpAbove": 0.6
+          },
+          "do": {
+            "pick": [
+              {
+                "action": "curl",
+                "w": 4
+              },
+              {
+                "action": "nudge",
+                "w": 3,
+                "target": "random"
+              },
+              {
+                "flee": true,
+                "w": 3
+              }
+            ]
+          }
+        },
+        {
+          "when": {},
+          "do": {
+            "pick": [
+              {
+                "action": "fret",
+                "w": 3
+              },
+              {
+                "flee": true,
+                "w": 3
+              },
+              {
+                "action": "nudge",
+                "w": 1,
+                "target": "random"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "loot": [
+      {
+        "item": "shell_fragment",
+        "chance": 0.7
+      },
+      {
+        "item": "fungal_sample",
+        "chance": 0.6
+      }
+    ],
+    "carry": {
+      "pool": "commonRelic",
+      "chance": 0.18,
+      "text": "Something glints in the moss of the fallen shell."
+    },
+    "onFlee": {
+      "pool": "commonRelic",
+      "chance": 0.1,
+      "text": "Something falls loose from its moss as it scurries off."
+    },
+    "injury": {
+      "tags": [
+        "blunt"
+      ],
+      "longChance": 0.0,
+      "deathChance": 0.0
+    },
+    "notes": [
+      {
+        "unlock": "seen",
+        "text": "Shy. Flees. Curls into a ball when scared."
+      },
+      {
+        "unlock": "defeated",
+        "text": "The moss on its back keeps small trinkets from tunnels it crosses. Worth a look, if you can bring yourself to."
+      }
+    ]
+  },
+  "lantern_midge": {
+    "name": "Lantern Midge",
+    "threat": "low",
+    "tier": 1,
+    "portrait": "lantern_midge",
+    "tagline": "A bright, drifting swarm-insect with a glowing belly and bad judgement.",
+    "intro": "A thin, bright cloud peels itself off the ceiling and turns, all at once, toward your lamp.",
+    "disposition": "hostile",
+    "tags": [
+      "insect",
+      "flier"
+    ],
+    "stats": {
+      "hp": 6,
+      "basePower": 2,
+      "might": 2,
+      "grit": 1,
+      "agility": 9,
+      "wits": 1,
+      "nerve": 3,
+      "accuracy": 0.0,
+      "evasion": 0.22,
+      "defence": 0
+    },
+    "resist": {
+      "blunt": 0.8,
+      "sharp": 1.0,
+      "heat": 1.8,
+      "sonic": 1.4,
+      "spore": 1.0
+    },
+    "statusResist": {
+      "soothed": 0.8,
+      "disoriented": 0.0,
+      "bleeding": 0.0,
+      "rooted": 0.3
+    },
+    "actions": {
+      "sting": {
+        "name": "Sting",
+        "kind": "attack",
+        "target": "enemy",
+        "damageType": "sharp",
+        "power": 0.7,
+        "text": "{actor} stabs at {target} with a tiny glowing barb."
+      },
+      "dazzle": {
+        "name": "Dazzle Swarm",
+        "kind": "attack",
+        "target": "enemy",
+        "damageType": "sharp",
+        "power": 0.35,
+        "statuses": [
+          {
+            "id": "disoriented",
+            "chance": 0.65,
+            "duration": 3
+          }
+        ],
+        "text": "The swarm wheels around {target} in a bright, confusing spiral.",
+        "telegraph": "swirls toward the brightest light"
+      }
+    },
+    "ai": {
+      "rules": [
+        {
+          "when": {
+            "partyHasLight": true
+          },
+          "do": {
+            "pick": [
+              {
+                "action": "dazzle",
+                "w": 6,
+                "target": "light"
+              },
+              {
+                "action": "sting",
+                "w": 3,
+                "target": "light"
+              }
+            ]
+          }
+        },
+        {
+          "when": {
+            "alone": true,
+            "hpBelow": 0.5
+          },
+          "do": {
+            "pick": [
+              {
+                "flee": true,
+                "w": 3
+              },
+              {
+                "action": "sting",
+                "w": 2,
+                "target": "random"
+              }
+            ]
+          }
+        },
+        {
+          "when": {},
+          "do": {
+            "pick": [
+              {
+                "action": "sting",
+                "w": 5,
+                "target": "random"
+              },
+              {
+                "action": "dazzle",
+                "w": 3,
+                "target": "random"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "loot": [
+      {
+        "item": "luminous_gland",
+        "chance": 0.45
+      },
+      {
+        "item": "wing_casing",
+        "chance": 0.6
+      }
+    ],
+    "injury": {
+      "tags": [
+        "sharp"
+      ],
+      "longChance": 0.0,
+      "deathChance": 0.0
+    },
+    "notes": [
+      {
+        "unlock": "seen",
+        "text": "Flits fast, hard to hit. Always goes for whoever is carrying a light."
+      },
+      {
+        "unlock": "defeated",
+        "text": "Burns up easily. Fire and loud noise break the swarm."
+      }
+    ],
+    "escapeMod": -0.1
+  },
+  "rootling": {
+    "name": "Rootling",
+    "threat": "low",
+    "tier": 1,
+    "portrait": "rootling",
+    "tagline": "A knee-high knot of root with a small, almost-face.",
+    "intro": "Nothing moves. A small knot of roots sits very still beside the path. It seems very interested in not being noticed.",
+    "disposition": "dormant",
+    "tags": [
+      "plant"
+    ],
+    "stats": {
+      "hp": 12,
+      "basePower": 3,
+      "might": 3,
+      "grit": 4,
+      "agility": 2,
+      "wits": 2,
+      "nerve": 6,
+      "accuracy": 0.0,
+      "evasion": 0.0,
+      "defence": 1
+    },
+    "resist": {
+      "blunt": 0.8,
+      "sharp": 1.3,
+      "heat": 1.7,
+      "sonic": 0.6,
+      "spore": 0.5
+    },
+    "statusResist": {
+      "soothed": 0.3,
+      "disoriented": 0.5,
+      "rooted": 0.0,
+      "irritated": 0.0
+    },
+    "actions": {
+      "snare": {
+        "name": "Root Snare",
+        "kind": "attack",
+        "target": "enemy",
+        "damageType": "blunt",
+        "power": 0.3,
+        "statuses": [
+          {
+            "id": "rooted",
+            "chance": 0.85,
+            "duration": 3
+          }
+        ],
+        "text": "A root whips out of the ground and wraps {target}'s ankle.",
+        "telegraph": "digs its roots in"
+      },
+      "lash": {
+        "name": "Root Lash",
+        "kind": "attack",
+        "target": "enemy",
+        "damageType": "blunt",
+        "power": 0.85,
+        "text": "{actor} swats {target} with a stiff root."
+      },
+      "grope": {
+        "name": "Grope",
+        "kind": "special",
+        "target": "self",
+        "text": "{actor} gropes blindly across the floor."
+      }
+    },
+    "ai": {
+      "rules": [
+        {
+          "when": {
+            "anyNotRooted": true
+          },
+          "do": {
+            "pick": [
+              {
+                "action": "snare",
+                "w": 8,
+                "target": "noStatus:rooted"
+              },
+              {
+                "action": "grope",
+                "w": 1
+              }
+            ]
+          }
+        },
+        {
+          "when": {},
+          "do": {
+            "pick": [
+              {
+                "action": "lash",
+                "w": 6,
+                "target": "status:rooted"
+              },
+              {
+                "action": "snare",
+                "w": 2,
+                "target": "random"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "loot": [
+      {
+        "item": "living_root_sample",
+        "chance": 0.7
+      },
+      {
+        "item": "seed_pod",
+        "chance": 0.5
+      }
+    ],
+    "injury": {
+      "tags": [
+        "blunt"
+      ],
+      "longChance": 0.0,
+      "deathChance": 0.0
+    },
+    "notes": [
+      {
+        "unlock": "seen",
+        "text": "Perfectly still until disturbed. The party can walk away, if they walk quietly."
+      },
+      {
+        "unlock": "defeated",
+        "text": "Its roots hold you in place. A knife or a pry-bar frees the trapped. Fire frightens it."
+      }
+    ]
+  },
+  "glassjaw_skitter": {
+    "name": "Glassjaw Skitter",
+    "threat": "moderate",
+    "tier": 2,
+    "portrait": "glassjaw_skitter",
+    "tagline": "A fast, long-legged predator whose jaw is made of clear, fragile bone.",
+    "intro": "Something pale clicks across the ceiling, upside down. Its jaw is clear as a window. You can see its teeth through it.",
+    "disposition": "hostile",
+    "tags": [
+      "beast",
+      "predator"
+    ],
+    "stats": {
+      "hp": 30,
+      "basePower": 5,
+      "might": 6,
+      "grit": 2,
+      "agility": 10,
+      "wits": 3,
+      "nerve": 5,
+      "accuracy": 0.05,
+      "evasion": 0.1,
+      "defence": 0
+    },
+    "resist": {
+      "blunt": 1.6,
+      "sharp": 1.0,
+      "heat": 1.0,
+      "sonic": 1.5,
+      "spore": 1.0
+    },
+    "statusResist": {
+      "bleeding": 0.5,
+      "soothed": 0.3
+    },
+    "actions": {
+      "lunge": {
+        "name": "Glass Lunge",
+        "kind": "attack",
+        "target": "enemy",
+        "damageType": "sharp",
+        "power": 1.9,
+        "priority": 3,
+        "statuses": [
+          {
+            "id": "bleeding",
+            "chance": 0.5,
+            "duration": 3
+          }
+        ],
+        "selfStatus": [
+          {
+            "id": "recovering",
+            "duration": 1,
+            "deferred": true
+          }
+        ],
+        "text": "{actor} launches itself at {target}, jaw first.",
+        "telegraph": "coils back, jaw gleaming"
+      },
+      "snap": {
+        "name": "Snap",
+        "kind": "attack",
+        "target": "enemy",
+        "damageType": "sharp",
+        "power": 0.75,
+        "priority": 1,
+        "text": "{actor} snaps at {target}."
+      },
+      "skitter": {
+        "name": "Skitter Away",
+        "kind": "special",
+        "target": "self",
+        "text": "{actor} circles, clicking, looking for a gap."
+      }
+    },
+    "ai": {
+      "rules": [
+        {
+          "when": {
+            "cycle": [
+              3,
+              0
+            ]
+          },
+          "do": {
+            "action": "lunge",
+            "target": "random"
+          }
+        },
+        {
+          "when": {
+            "cycle": [
+              3,
+              1
+            ],
+            "selfStatus": "recovering"
+          },
+          "do": {
+            "action": "skitter"
+          }
+        },
+        {
+          "when": {
+            "cycle": [
+              3,
+              2
+            ]
+          },
+          "do": {
+            "pick": [
+              {
+                "action": "snap",
+                "w": 6,
+                "target": "lowestHp"
+              },
+              {
+                "action": "skitter",
+                "w": 1
+              }
+            ]
+          }
+        },
+        {
+          "when": {},
+          "do": {
+            "action": "snap",
+            "target": "random"
+          }
+        }
+      ]
+    },
+    "loot": [
+      {
+        "item": "translucent_jaw_plate",
+        "chance": 0.65
+      },
+      {
+        "item": "sensory_organ",
+        "chance": 0.45
+      }
+    ],
+    "injury": {
+      "tags": [
+        "sharp"
+      ],
+      "longChance": 0.12,
+      "deathChance": 0.0
+    },
+    "notes": [
+      {
+        "unlock": "seen",
+        "text": "Always strikes first, and hard. The jaw is its own weakness: the lunge leaves it winded."
+      },
+      {
+        "unlock": "defeated",
+        "text": "Blunt blows shatter the jaw. After a lunge, it needs a moment. That is when to hit it."
+      }
+    ],
+    "escapeMod": -0.1
+  },
+  "pale_grazer": {
+    "name": "Pale Grazer",
+    "threat": "moderate",
+    "tier": 2,
+    "portrait": "pale_grazer",
+    "tagline": "A large, patient herbivore the colour of old candles.",
+    "intro": "A huge pale shape looks up from the mushroom bed. It chews, slowly. It does not seem to see you as food, or as anything.",
+    "disposition": "peaceful",
+    "tags": [
+      "beast",
+      "herbivore"
+    ],
+    "stats": {
+      "hp": 40,
+      "basePower": 6,
+      "might": 7,
+      "grit": 6,
+      "agility": 4,
+      "wits": 2,
+      "nerve": 6,
+      "accuracy": 0.0,
+      "evasion": 0.0,
+      "defence": 3
+    },
+    "resist": {
+      "blunt": 0.8,
+      "sharp": 1.0,
+      "heat": 1.2,
+      "sonic": 1.4,
+      "spore": 1.0
+    },
+    "statusResist": {
+      "soothed": 0.4
+    },
+    "actions": {
+      "graze": {
+        "name": "Graze",
+        "kind": "special",
+        "target": "self",
+        "text": "{actor} goes back to eating."
+      },
+      "backaway": {
+        "name": "Back Away",
+        "kind": "special",
+        "target": "self",
+        "text": "{actor} backs away, huffing."
+      },
+      "gore": {
+        "name": "Gore",
+        "kind": "attack",
+        "target": "enemy",
+        "damageType": "sharp",
+        "power": 1.5,
+        "priority": -1,
+        "text": "{actor} lowers its head and drives its horn into {target}.",
+        "telegraph": "lowers its horn"
+      },
+      "trample": {
+        "name": "Trample",
+        "kind": "attack",
+        "target": "allEnemies",
+        "damageType": "blunt",
+        "power": 0.8,
+        "priority": -1,
+        "text": "{actor} rears and comes down hard on everything near it.",
+        "telegraph": "paws the ground"
+      }
+    },
+    "ai": {
+      "rules": [
+        {
+          "when": {
+            "notProvoked": true
+          },
+          "do": {
+            "action": "graze"
+          }
+        },
+        {
+          "when": {
+            "cornered": true
+          },
+          "do": {
+            "pick": [
+              {
+                "action": "gore",
+                "w": 6,
+                "target": "lowestHp"
+              },
+              {
+                "action": "trample",
+                "w": 4
+              }
+            ]
+          }
+        },
+        {
+          "when": {
+            "provoked": true
+          },
+          "do": {
+            "pick": [
+              {
+                "flee": true,
+                "w": 7
+              },
+              {
+                "action": "backaway",
+                "w": 2
+              },
+              {
+                "action": "gore",
+                "w": 1,
+                "target": "random"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "cornerRules": {
+      "confinedTerrain": true,
+      "hpBelow": 0.55,
+      "failedFlees": 1
+    },
+    "loot": [
+      {
+        "item": "horn_sheath",
+        "chance": 0.6
+      },
+      {
+        "item": "tissue_sample",
+        "chance": 0.8
+      },
+      {
+        "item": "digestive_stone",
+        "chance": 0.2
+      }
+    ],
+    "injury": {
+      "tags": [
+        "blunt",
+        "sharp"
+      ],
+      "longChance": 0.15,
+      "deathChance": 0.0
+    },
+    "notes": [
+      {
+        "unlock": "seen",
+        "text": "Peaceful. Not a threat if left alone."
+      },
+      {
+        "unlock": "defeated",
+        "text": "Becomes dangerous when it cannot get away. Never fight it in a tunnel."
+      }
+    ]
+  },
+  "whisper_bloom": {
+    "name": "Whisper Bloom",
+    "threat": "dangerous",
+    "tier": 3,
+    "portrait": "whisper_bloom",
+    "tagline": "A tall, pale flower that talks in the voices of people you used to know.",
+    "intro": "Somewhere ahead, a voice you almost recognise is saying your name. There is no one there. There is a flower.",
+    "disposition": "hostile",
+    "tags": [
+      "plant",
+      "stationary"
+    ],
+    "cannotFlee": true,
+    "stats": {
+      "hp": 30,
+      "basePower": 5,
+      "might": 5,
+      "grit": 3,
+      "agility": 3,
+      "wits": 6,
+      "nerve": 8,
+      "accuracy": 0.05,
+      "evasion": 0.0,
+      "defence": 1
+    },
+    "resist": {
+      "blunt": 1.0,
+      "sharp": 1.15,
+      "heat": 1.8,
+      "sonic": 1.5,
+      "spore": 0.0
+    },
+    "statusResist": {
+      "irritated": 0.0,
+      "soothed": 0.3,
+      "entranced": 0.0
+    },
+    "actions": {
+      "mimic": {
+        "name": "Mimic Voice",
+        "kind": "status",
+        "target": "enemy",
+        "statuses": [
+          {
+            "id": "entranced",
+            "chance": 0.75,
+            "duration": 2
+          }
+        ],
+        "text": "{actor} speaks softly in a voice {target} knows. {target} stops to listen.",
+        "telegraph": "murmurs"
+      },
+      "spores": {
+        "name": "Spore Burst",
+        "kind": "attack",
+        "target": "allEnemies",
+        "damageType": "spore",
+        "power": 0.35,
+        "statuses": [
+          {
+            "id": "irritated",
+            "chance": 0.6,
+            "duration": 3
+          }
+        ],
+        "text": "{actor} exhales a pale cloud over everyone.",
+        "telegraph": "swells and trembles"
+      },
+      "tendril": {
+        "name": "Tendril Lash",
+        "kind": "attack",
+        "target": "enemy",
+        "damageType": "sharp",
+        "power": 1.2,
+        "bonusVsStatus": {
+          "entranced": 1.5
+        },
+        "text": "A pale tendril whips out and drags {target} closer.",
+        "telegraph": "uncoils a tendril"
+      }
+    },
+    "ai": {
+      "rules": [
+        {
+          "when": {
+            "round": 1
+          },
+          "do": {
+            "action": "mimic",
+            "target": "random"
+          }
+        },
+        {
+          "when": {
+            "cycle": [
+              3,
+              0
+            ]
+          },
+          "do": {
+            "action": "spores"
+          }
+        },
+        {
+          "when": {
+            "anyPartyStatus": "entranced"
+          },
+          "do": {
+            "pick": [
+              {
+                "action": "tendril",
+                "w": 7,
+                "target": "status:entranced"
+              },
+              {
+                "action": "spores",
+                "w": 2
+              }
+            ]
+          }
+        },
+        {
+          "when": {},
+          "do": {
+            "pick": [
+              {
+                "action": "mimic",
+                "w": 5,
+                "target": "noStatus:entranced"
+              },
+              {
+                "action": "spores",
+                "w": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "loot": [
+      {
+        "item": "spore_sac",
+        "chance": 0.7
+      },
+      {
+        "item": "unusual_pollen",
+        "chance": 0.55
+      },
+      {
+        "item": "biological_core",
+        "chance": 0.2
+      }
+    ],
+    "injury": {
+      "tags": [
+        "spore",
+        "fear"
+      ],
+      "longChance": 0.15,
+      "deathChance": 0.02
+    },
+    "notes": [
+      {
+        "unlock": "seen",
+        "text": "Stationary. It cannot follow you. The voices are bait: a party member who stops to listen gets hit hard."
+      },
+      {
+        "unlock": "defeated",
+        "text": "Heat and loud noise disrupt it. Salts and a cutting edge snap people out of its voice."
+      }
+    ],
+    "escapeMod": 0.25
+  },
+  "the_sleeper": {
+    "name": "The Sleeper",
+    "threat": "exceptional",
+    "tier": 5,
+    "portrait": "the_sleeper",
+    "tagline": "Something very large, very old, and very much part of the floor.",
+    "intro": "The wall moves, once, the way a sleeper's chest does. The Station was built into it. It woke up on purpose.",
+    "disposition": "dormant",
+    "tags": [
+      "colossus",
+      "special"
+    ],
+    "cannotFlee": true,
+    "invulnerable": true,
+    "stats": {
+      "hp": 9999,
+      "basePower": 11,
+      "might": 14,
+      "grit": 20,
+      "agility": 3,
+      "wits": 4,
+      "nerve": 20,
+      "accuracy": 0.0,
+      "evasion": 0.0,
+      "defence": 10
+    },
+    "resist": {
+      "blunt": 0.0,
+      "sharp": 0.0,
+      "heat": 0.1,
+      "sonic": 0.0,
+      "spore": 0.0
+    },
+    "statusResist": {
+      "soothed": 0.0,
+      "stunned": 0.0,
+      "disoriented": 0.0,
+      "rooted": 0.0,
+      "entranced": 0.0,
+      "bleeding": 0.0,
+      "irritated": 0.0
+    },
+    "actions": {
+      "slam": {
+        "name": "Tremor Slam",
+        "kind": "attack",
+        "target": "allEnemies",
+        "damageType": "blunt",
+        "power": 0.9,
+        "noiseSensitive": true,
+        "text": "The ground heaves. Everything is thrown into the air.",
+        "telegraph": "tenses"
+      },
+      "sweep": {
+        "name": "Sweep",
+        "kind": "attack",
+        "target": "randomEnemy",
+        "damageType": "blunt",
+        "power": 1.6,
+        "text": "A shape the size of a corridor sweeps through the room.",
+        "telegraph": "shifts its weight"
+      },
+      "grasp": {
+        "name": "Grasp",
+        "kind": "attack",
+        "target": "enemy",
+        "damageType": "blunt",
+        "power": 0.7,
+        "statuses": [
+          {
+            "id": "pinned",
+            "chance": 0.7,
+            "duration": 2
+          }
+        ],
+        "text": "Something vast and fibrous closes around {target}.",
+        "telegraph": "reaches"
+      },
+      "settle": {
+        "name": "Settle",
+        "kind": "special",
+        "target": "self",
+        "text": "The Sleeper breathes out, slowly. The room settles around it."
+      }
+    },
+    "ai": {
+      "rules": [
+        {
+          "when": {
+            "round": 1
+          },
+          "do": {
+            "action": "sweep",
+            "target": "random"
+          }
+        },
+        {
+          "when": {
+            "cycle": [
+              3,
+              0
+            ]
+          },
+          "do": {
+            "action": "slam"
+          }
+        },
+        {
+          "when": {},
+          "do": {
+            "pick": [
+              {
+                "action": "grasp",
+                "w": 3,
+                "target": "random"
+              },
+              {
+                "action": "sweep",
+                "w": 3,
+                "target": "random"
+              },
+              {
+                "action": "settle",
+                "w": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "loot": [],
+    "injury": {
+      "tags": [
+        "blunt",
+        "fear",
+        "sonic"
+      ],
+      "longChance": 0.35,
+      "deathChance": 0.08
+    },
+    "notes": [
+      {
+        "unlock": "seen",
+        "text": "It cannot be killed. It can only be escaped."
+      }
+    ]
+  }
+}

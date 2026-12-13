@@ -1,0 +1,69 @@
+{
+  "_doc": "Specimens, equipment, consumables. Each occupies its own slot; nothing stacks.",
+
+  "specimens": {
+    "glowcap_cluster": { "name": "Glowcap Cluster", "source": "ordinary", "description": "A fist of pale mushrooms that glow softly when handled. They are very slightly warm.", "perishable": true },
+    "pale_moss_scraping": { "name": "Pale Moss Scraping", "source": "ordinary", "description": "A sleeve of moss peeled from a root. It still twitches in the direction of light." },
+    "bone_lichen": { "name": "Bone Lichen", "source": "ordinary", "description": "Lichen that has grown to look like fine bone lace. It is not growing on bone." },
+    "membrane_flake": { "name": "Membrane Flake", "source": "ordinary", "description": "A translucent sheet of something that looks like skin. It shrinks when you breathe on it." },
+    "lakewater_vial": { "name": "Lakewater Vial", "source": "ordinary", "description": "Corked glass of clear lake water. A single bright speck swims in it, always at the surface." },
+    "root_nodule": { "name": "Root Nodule", "source": "ordinary", "description": "A knot of root as big as a fist. It has a pulse, slowly." },
+
+    "shell_fragment": { "name": "Shell Fragment", "source": "mossback", "description": "A curved plate of mossy shell. Thick, light, and surprisingly warm." },
+    "fungal_sample": { "name": "Fungal Sample", "source": "mossback", "description": "A cap of bruise-coloured fungus from a Mossback's back." },
+    "luminous_gland": { "name": "Luminous Gland", "source": "lantern_midge", "description": "A bead-sized organ that still glows. Fades if you leave it alone in the dark.", "perishable": true },
+    "wing_casing": { "name": "Wing Casing", "source": "lantern_midge", "description": "A scrap of stiff, translucent wing. Gleams like oil on water." },
+    "living_root_sample": { "name": "Living Root Sample", "source": "rootling", "description": "A coil of root that tightens, very slowly, around anything near it." },
+    "seed_pod": { "name": "Seed Pod", "source": "rootling", "description": "A dry pod with a rattling interior. You are not certain you want to know what comes out." },
+    "translucent_jaw_plate": { "name": "Translucent Jaw Plate", "source": "glassjaw_skitter", "description": "A plate of clear, glassy bone. It rings when you flick it." },
+    "sensory_organ": { "name": "Sensory Organ", "source": "glassjaw_skitter", "description": "A small, still-sensitive organ. It turns toward sound." , "perishable": true },
+    "horn_sheath": { "name": "Horn Sheath", "source": "pale_grazer", "description": "The pale outer layer of a Grazer's horn. Smooth as a candle." },
+    "tissue_sample": { "name": "Biological Tissue Sample", "source": "pale_grazer", "description": "A neat cut of grey tissue in a waxed pouch.", "perishable": true },
+    "digestive_stone": { "name": "Digestive Stone", "source": "pale_grazer", "description": "A pebble-sized stone polished by a Grazer's gut. There are tiny things embedded in it." },
+    "spore_sac": { "name": "Spore Sac", "source": "whisper_bloom", "description": "A swollen sac that breathes out a faint voice when squeezed." },
+    "unusual_pollen": { "name": "Unusual Pollen", "source": "whisper_bloom", "description": "Pollen that drifts in patterns when no wind is blowing." },
+    "biological_core": { "name": "Biological Core", "source": "whisper_bloom", "description": "A dense, damp knot at the heart of the Bloom. It murmurs when you are not paying attention." }
+  },
+
+  "equipment": {
+    "rusted_pry_bar": {
+      "name": "Rusted Pry-bar", "slot": "weapon", "description": "A long bar with a flattened claw. It opens things. It also closes them.",
+      "power": 5, "damageType": "blunt", "accuracy": 0.0, "durability": 20, "skills": ["heavy_blow", "pry_loose"]
+    },
+    "surveyors_knife": {
+      "name": "Surveyor's Knife", "slot": "weapon", "description": "A short brass-handled knife for cutting cord, lichen and the occasional rope of root.",
+      "power": 4, "damageType": "sharp", "accuracy": 0.05, "durability": 18, "skills": ["quick_jab", "cut_free"]
+    },
+    "brass_hand_lamp": {
+      "name": "Brass Hand-Lamp", "slot": "tool", "description": "A hand lamp with a cracked brass hood and a glass chimney. It gives a steady, friendly light. Many things in the Verge find it friendly too.",
+      "light": true, "durability": 15, "skills": ["lantern_flare"], "evasionMod": 0
+    },
+    "oilcloth_coat": {
+      "name": "Oilcloth Coat", "slot": "armor", "description": "A stiff waxed coat. Smells of lamp oil and wet wool.",
+      "defence": 2, "durability": 16, "attrMods": {}
+    },
+    "padded_vest": {
+      "name": "Padded Vest", "slot": "armor", "description": "A quilted vest stuffed with something that used to be moss. Heavy, warm, soaks up bites.",
+      "defence": 3, "durability": 14, "attrMods": { "agility": -1 }
+    }
+  },
+
+  "consumables": {
+    "bandage_roll": {
+      "name": "Bandage Roll", "description": "Clean cloth, boiled twice. Heals a little and stops bleeding.",
+      "action": { "name": "Bandage", "kind": "heal", "target": "ally", "amount": 14, "cure": ["bleeding"] }
+    },
+    "smelling_salts": {
+      "name": "Smelling Salts", "description": "A little glass cone of something that wakes the dead and the entranced.",
+      "action": { "name": "Smelling Salts", "kind": "heal", "target": "ally", "amount": 0, "cure": ["disoriented", "entranced", "irritated", "stunned"] }
+    },
+    "ember_flask": {
+      "name": "Ember Flask", "description": "A flask of slow-burning oil with a wick. Thrown, it ignites. Flying things are drawn to it, and then not for long.",
+      "action": { "name": "Throw Ember Flask", "kind": "attack", "target": "allEnemies", "damageType": "heat", "flatPower": 7, "accuracy": 0.1, "statuses": [{ "id": "disoriented", "chance": 0.35, "duration": 2 }] }
+    },
+    "root_balm": {
+      "name": "Root Balm", "description": "A sharp-smelling paste. Makes living roots let go of you.",
+      "action": { "name": "Root Balm", "kind": "heal", "target": "ally", "amount": 6, "cure": ["rooted", "irritated"] }
+    }
+  }
+}

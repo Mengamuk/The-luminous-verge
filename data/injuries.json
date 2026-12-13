@@ -1,0 +1,16 @@
+{
+  "_doc": "kind temporary heals on its own after durationMs. kind long needs medical treatment (src/recovery.js): treatment downgrades long to temporary, and temporary to healed. mods modify attributes (and maxHp via maxHp).",
+
+  "bruised_ribs": { "name": "Bruised Ribs", "kind": "temporary", "tags": ["blunt"], "mods": { "grit": -1 }, "text": "Every breath is a small argument.", "durationMs": 28800000 },
+  "sprained_wrist": { "name": "Sprained Wrist", "kind": "temporary", "tags": ["blunt", "sharp"], "mods": { "might": -1 }, "text": "The hand works. Mostly.", "durationMs": 28800000 },
+  "shallow_bite": { "name": "Shallow Bite", "kind": "temporary", "tags": ["sharp"], "mods": { "agility": -1 }, "text": "Stitched and stiff.", "durationMs": 21600000 },
+  "spore_cough": { "name": "Spore Cough", "kind": "temporary", "tags": ["spore"], "mods": { "wits": -1 }, "text": "Pale dust on every handkerchief.", "durationMs": 28800000 },
+  "singed_hands": { "name": "Singed Hands", "kind": "temporary", "tags": ["heat"], "mods": { "agility": -1 }, "text": "Tight, shiny, and tender.", "durationMs": 21600000 },
+  "rattled_nerves": { "name": "Rattled Nerves", "kind": "temporary", "tags": ["fear", "sonic", "blunt"], "mods": { "nerve": -1 }, "text": "Everything is slightly too loud.", "durationMs": 28800000 },
+
+  "cracked_ribs": { "name": "Cracked Ribs", "kind": "long", "tags": ["blunt"], "mods": { "grit": -2 }, "maxHp": -4, "text": "A deep, steady ache. Climbing is a negotiation." },
+  "deep_gouge": { "name": "Deep Gouge", "kind": "long", "tags": ["sharp"], "mods": { "agility": -2, "might": -1 }, "text": "It closed badly. It will need proper attention." },
+  "lung_scarring": { "name": "Spore-Scarred Lungs", "kind": "long", "tags": ["spore"], "mods": { "grit": -1, "nerve": -1 }, "maxHp": -2, "text": "There is a little sprout-shaped scar. It does not hurt. That is what worries the medic." },
+  "ringing_ears": { "name": "Ringing Ears", "kind": "long", "tags": ["sonic", "blunt"], "mods": { "wits": -2 }, "text": "A single, thin, endless note." },
+  "crushed_hand": { "name": "Crushed Fingers", "kind": "long", "tags": ["blunt", "sharp"], "mods": { "might": -2 }, "text": "Three fingers, tied together, learning to be one." }
+}

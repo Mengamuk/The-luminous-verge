@@ -1,0 +1,13 @@
+# Render.com blueprint: one web service with a persistent disk for the save file.
+services:
+  - type: web
+    name: luminous-verge
+    runtime: docker
+    plan: starter
+    disk:
+      name: verge-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: LV_SAVE_FILE
+        value: /data/world.json

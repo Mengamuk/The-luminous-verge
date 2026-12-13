@@ -1,0 +1,186 @@
+{
+  "_doc": "All balancing values live here. Nothing in src/ hard-codes a tunable number.",
+  "time": {
+    "searchMs": 7200000,
+    "travelMs": 1800000,
+    "dayLengthMs": 86400000,
+    "dayStartOffsetMs": 0,
+    "treatmentMs": 43200000,
+    "repairMsPerPoint": 1800000
+  },
+  "discovery": {
+    "baseWeights": {
+      "nothing": 50,
+      "commonRelic": 30,
+      "specimen": 10,
+      "clue": 7,
+      "uncommonRelic": 3
+    },
+    "availabilityFloor": 0.15,
+    "searchCost": 1,
+    "defaultCapacity": 8,
+    "defaultRegenPerDay": 2,
+    "capacityVariance": 0.25,
+    "rollsPerSearch": 1,
+    "extraRollEveryNMembers": 0
+  },
+  "inventory": {
+    "slots": 10,
+    "equipmentSlots": [
+      "weapon",
+      "tool",
+      "armor",
+      "relic1",
+      "relic2"
+    ]
+  },
+  "party": {
+    "maxSize": 4
+  },
+  "characters": {
+    "baseAttributes": {
+      "might": 5,
+      "grit": 5,
+      "wits": 5,
+      "agility": 5,
+      "nerve": 5
+    },
+    "backgrounds": {
+      "tunnel_rat": {
+        "name": "Tunnel Rat",
+        "blurb": "Small, quick, good at not being where the bite lands.",
+        "mods": {
+          "agility": 2,
+          "nerve": 1,
+          "might": -1
+        }
+      },
+      "salvager": {
+        "name": "Salvager",
+        "blurb": "Hauls things out of places that did not want them hauled.",
+        "mods": {
+          "might": 2,
+          "grit": 1,
+          "wits": -1
+        }
+      },
+      "lamplighter": {
+        "name": "Lamplighter",
+        "blurb": "Keeps the light on. Notices when it flickers.",
+        "mods": {
+          "wits": 2,
+          "nerve": 1,
+          "grit": -1
+        }
+      }
+    },
+    "startingKit": {
+      "equipment": {
+        "weapon": "rusted_pry_bar",
+        "tool": "brass_hand_lamp",
+        "armor": "oilcloth_coat"
+      },
+      "inventory": [
+        "bandage_roll",
+        "bandage_roll",
+        "smelling_salts"
+      ]
+    },
+    "defaultFallback": "auto"
+  },
+  "camp": {
+    "stores": [
+      "bandage_roll",
+      "smelling_salts",
+      "ember_flask",
+      "root_balm"
+    ],
+    "armoury": [
+      "rusted_pry_bar",
+      "surveyors_knife",
+      "brass_hand_lamp",
+      "oilcloth_coat",
+      "padded_vest"
+    ]
+  },
+  "combat": {
+    "hpBase": 24,
+    "hpPerGrit": 3,
+    "focusBase": 3,
+    "focusPerWits": 0.4,
+    "focusRegenPerRound": 1,
+    "damageAttrScale": 0.8,
+    "defenceScale": 0.08,
+    "variance": [
+      0.85,
+      1.15
+    ],
+    "baseAccuracy": 0.92,
+    "accuracyPerPoint": 0.02,
+    "minHit": 0.1,
+    "maxHit": 0.98,
+    "critBase": 0.05,
+    "critPerWits": 0.005,
+    "critMult": 1.5,
+    "initiativeRoll": 4,
+    "priorityStep": 6,
+    "defendReduction": 0.5,
+    "defendFocusGain": 1,
+    "escape": {
+      "base": 0.55,
+      "perAgilityDiff": 0.04,
+      "min": 0.15,
+      "max": 0.9,
+      "perFailure": 0.1,
+      "perRootedMember": -0.15
+    },
+    "statusResistPerNerve": 0.04,
+    "statusResistCap": 0.75,
+    "partyHpScalePerExtraMember": 0.35,
+    "decisionTimerMs": 120000,
+    "offlineAfterMs": 120000,
+    "autoPlayOfflineImmediately": true,
+    "fallbackModes": [
+      "auto",
+      "defend",
+      "attack",
+      "escape"
+    ],
+    "defaultFallback": "auto",
+    "logLimit": 200,
+    "autoUseHealBelow": 0.35,
+    "relicPowerBase": 9,
+    "enemyFleeCornerHp": 0.5
+  },
+  "consequences": {
+    "downedInjuryChance": 1.0,
+    "woundedThreshold": 0.25,
+    "woundedInjuryChance": 0.15,
+    "deathEnabled": true,
+    "deathChanceScale": 1.0,
+    "armorWearChance": 0.5,
+    "armorWearMinDamage": 6,
+    "weaponWearChance": 0.25,
+    "restoreHpOnReturn": true,
+    "temporaryInjuryMs": 28800000,
+    "postDownedHpFraction": 0.25
+  },
+  "sleeper": {
+    "vibrationDecayPerHourMs": 5400000,
+    "settleAfterWakeMs": 86400000,
+    "vibrationAfterWake": 3
+  },
+  "locations": {
+    "checkBase": 0.5,
+    "checkPerPoint": 0.1,
+    "checkMin": 0.1,
+    "checkMax": 0.95
+  },
+  "presence": {
+    "onlineWithinMs": 120000
+  },
+  "expedition": {
+    "maxReports": 80,
+    "pruneEndedAfterMs": 604800000
+  }
+}

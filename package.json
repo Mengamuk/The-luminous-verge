@@ -1,0 +1,13 @@
+{
+  "name": "luminous-verge",
+  "version": "0.1.0",
+  "description": "The Luminous Verge - first exploration zone (server-authoritative, zero dependencies)",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "LV_TIME_SCALE=60 LV_DEV=1 node src/server.js",
+    "test": "node --test \"test/*.test.js\""
+  }
+}

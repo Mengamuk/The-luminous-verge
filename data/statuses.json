@@ -1,0 +1,17 @@
+{
+  "_doc": "mods: accuracy/evasion/damageTaken are additive; initiative is flat. flags: cannotAct, cannotEscape, passive (enemy takes no aggressive action). skipChance: chance to lose the turn. tick: damage at end of round.",
+
+  "guarding": { "name": "Guarding", "kind": "buff", "duration": 1, "mods": { "damageTaken": -0.5 }, "text": "braced" },
+  "disoriented": { "name": "Disoriented", "kind": "debuff", "duration": 3, "mods": { "accuracy": -0.2 }, "redirectChance": 0.25, "resist": 1.0, "text": "lost and spinning" },
+  "rooted": { "name": "Rooted", "kind": "debuff", "duration": 3, "mods": { "evasion": -0.3 }, "skipChance": 0.4, "flags": ["cannotEscape"], "resist": 1.0, "text": "tangled in roots" },
+  "entranced": { "name": "Entranced", "kind": "debuff", "duration": 2, "skipChance": 0.35, "mods": { "evasion": -0.2 }, "flags": ["cannotEscape"], "resist": 1.0, "text": "listening to a voice that is not there" },
+  "irritated": { "name": "Irritated", "kind": "debuff", "duration": 3, "mods": { "accuracy": -0.1 }, "tick": { "damage": 2, "type": "spore" }, "resist": 0.8, "text": "coughing and streaming" },
+  "bleeding": { "name": "Bleeding", "kind": "debuff", "duration": 3, "tick": { "damage": 2, "type": "sharp" }, "resist": 0.6, "text": "bleeding" },
+  "curled": { "name": "Curled", "kind": "buff", "duration": 2, "mods": { "damageTaken": -0.7 }, "flags": ["cannotAct"], "text": "curled into a ball" },
+  "recovering": { "name": "Recovering", "kind": "debuff", "duration": 1, "mods": { "damageTaken": 0.5, "evasion": -0.3 }, "flags": ["cannotAct"], "text": "winded and exposed" },
+  "stunned": { "name": "Stunned", "kind": "debuff", "duration": 1, "flags": ["cannotAct"], "resist": 1.0, "text": "stunned" },
+  "soothed": { "name": "Soothed", "kind": "debuff", "duration": 2, "flags": ["passive"], "resist": 1.0, "text": "gently calmed" },
+  "dormant": { "name": "Dormant", "kind": "buff", "duration": -1, "flags": ["passive"], "removeOnDamage": true, "text": "perfectly still" },
+  "lit": { "name": "Lit", "kind": "buff", "duration": -1, "text": "lit up" },
+  "pinned": { "name": "Pinned", "kind": "debuff", "duration": 2, "skipChance": 0.6, "flags": ["cannotEscape"], "resist": 1.0, "text": "pinned in a vast grip" }
+}

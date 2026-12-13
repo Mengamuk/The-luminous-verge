@@ -1,0 +1,260 @@
+{
+  "id": "station_vesper",
+  "name": "Station Vesper (V-9)",
+  "anchorTile": "7,2",
+  "revealedBy": "clue",
+  "blurb": "An abandoned research station on the eastern edge of the Verge. Its lamps are dark. Its kettle is still warm.",
+  "intro": "The gantry still holds your weight. Somewhere inside, something is humming a note you can feel in your fillings.",
+  "startScene": "airlock",
+  "stateScope": "world",
+  "defaultActionMs": 1200000,
+  "wake": { "threshold": 10, "group": "the_sleeper_room", "escapeRequired": 3, "stirringAt": 4, "tremorAt": 7, "tremorChance": 0.5, "tremorHurt": 3 },
+
+  "objects": {
+    "capsule_records": { "kind": "relic", "def": "ceramic_memory_capsule", "respawnHours": 72, "text": "A ceramic capsule is lodged behind a row of ledgers, as if filed." },
+    "survey_crawl": { "kind": "relic", "def": "old_survey_instrument", "respawnHours": 72, "text": "A survey instrument lies in the dust, tripod folded, where someone dropped it while running." },
+    "hall_membrane": { "kind": "specimen", "def": "membrane_flake", "respawnHours": 48, "text": "A jar lid has lifted. Its contents have wandered off, leaving a clear skin behind." },
+    "greenhouse_glowcap": { "kind": "specimen", "def": "glowcap_cluster", "respawnHours": 48, "text": "A tray of tended glowcaps still thrives in the dark." },
+    "organ_case": { "kind": "relic", "def": "unidentified_metallic_organ", "respawnHours": 336, "text": "Inside the stasis case, on a bed of cotton gone grey, a bronze organ beats once." },
+    "foyer_cone": { "kind": "relic", "def": "copper_listening_cone", "respawnHours": 96, "text": "A copper cone hangs on a hook labelled 'ACOUSTICS - RETURN AFTER USE'." }
+  },
+
+  "documents": {
+    "door_plaque": {
+      "title": "Door plaque",
+      "text": "STATION V-9 'VESPER'. HOLLOW LIGHT RESEARCH PROGRAMME. NO ADMITTANCE AFTER DUSK. (Someone has scrawled underneath: 'there is no dusk.')"
+    },
+    "log_day41": {
+      "title": "Station log, day 41",
+      "text": "'Power is stable on the lower rings. The hum is stable. The staff are stable. If anyone knows why these three things are the same thing, please tell me. - M. Aldous'"
+    },
+    "maintenance_note": {
+      "title": "Maintenance note",
+      "text": "'Main stairwell is fine while the generator runs. If it does not, the east crawlspace behind the collapsed wing drops you into the lower gallery. Narrow, but quiet. Quiet is the point. - Maintenance'"
+    },
+    "valve_sequence": {
+      "title": "Generator start sequence",
+      "text": "'COLD START: valve 3, then valve 1, then valve 4. DO NOT throw the main breaker cold. The breaker shakes the whole building and the lower gallery does not like to be shaken.'"
+    },
+    "resonance_memo": {
+      "title": "Calibration memo: resonance stones",
+      "text": "'The stones do not only ring. Struck, then immediately held to a closed palm, they ring an inverted note that cancels the original. Use it to silence a blow, if you must stand in the way of one. Practise somewhere other than the lower gallery.'",
+      "grantsKnowledge": { "relic": "resonance_stone", "level": 2 }
+    },
+    "jar_labels": {
+      "title": "Jar labels",
+      "text": "Every label is handwritten, in different hands, and every one says the same thing: 'DO NOT FEED.'"
+    },
+    "botanist_diary": {
+      "title": "Botanist's diary",
+      "text": "'The flower in annex three knows my sister's voice. I have not told it anything about my sister. I am moving the cot to the lobby.'",
+      "bestiary": { "creature": "whisper_bloom", "note": "Knows voices it has not been told. Heat disrupts it." }
+    },
+    "observation_log": {
+      "title": "Observation log, final entry",
+      "text": "'The Subject has not moved in nineteen years. The Subject has not needed to. We have moved around it for nineteen years and built our lives into its lap. If it stirs, run. Do not shout, do not strike, do not think loudly. Just go up.'",
+      "bestiary": { "creature": "the_sleeper", "note": "It does not hunt. It reacts. Quiet is survival. If it wakes, it is an escape, not a fight." }
+    },
+    "case_label": {
+      "title": "Stasis case label",
+      "text": "'Organ 7. Origin: the Subject, removed during the First Quiet. It still beats. It beats faster when the Subject dreams. We have not decided what that means.'",
+      "grantsKnowledge": { "relic": "unidentified_metallic_organ", "level": 1 }
+    },
+    "capsule_reader_note": {
+      "title": "Note on memory capsules",
+      "text": "'Capsule readers are keyed to a thumb. Ours were keyed to Dr Aldous, who is not here. A few of the capsules appear to have been empty for years. We kept them anyway.'"
+    }
+  },
+
+  "scenes": {
+    "airlock": {
+      "title": "Collapsed Airlock", "art": "airlock",
+      "text": [
+        { "t": "The outer door of the station hangs half-open from one hinge. The gap is exactly as wide as a person who has decided to be brave." },
+        { "t": "A dead lamp on a bracket still bears a small brass plate.", "when": { "notDocs": ["door_plaque"] } }
+      ],
+      "choices": [
+        { "id": "read_plate", "label": "Read the plaque", "when": { "notDocs": ["door_plaque"] }, "effects": [{ "type": "document", "id": "door_plaque" }], "ms": 300000 },
+        {
+          "id": "squeeze", "label": "Squeeze through the gap", "when": { "notFlags": ["airlock_open"] },
+          "effects": [{ "type": "check", "attribute": "agility", "difficulty": 5, "who": "best",
+            "success": [{ "type": "text", "text": "You slide through, scraping nothing." }, { "type": "goto", "scene": "lobby" }],
+            "failure": [{ "type": "text", "text": "Your coat catches. You tear free and fall inside." }, { "type": "hurt", "amount": 3, "damageType": "sharp", "target": "random", "injuryChance": 0.1 }, { "type": "noise", "amount": 1 }, { "type": "goto", "scene": "lobby" }] }]
+        },
+        {
+          "id": "force_door", "label": "Prise the door open", "when": { "notFlags": ["airlock_open"] },
+          "effects": [{ "type": "check", "attribute": "might", "difficulty": 6, "who": "best",
+            "success": [{ "type": "text", "text": "The door screams once and swings wide." }, { "type": "setFlag", "flag": "airlock_open" }, { "type": "noise", "amount": 1 }, { "type": "goto", "scene": "lobby" }],
+            "failure": [{ "type": "text", "text": "The bar slips. The noise rolls down into the station like a dropped plate." }, { "type": "noise", "amount": 2 }, { "type": "hurt", "amount": 2, "damageType": "blunt", "target": "random" }] }]
+        },
+        { "id": "walk_in", "label": "Walk in", "when": { "flags": ["airlock_open"] }, "effects": [{ "type": "goto", "scene": "lobby" }], "ms": 300000 },
+        { "id": "leave_station", "label": "Back to the shore", "effects": [{ "type": "leave" }], "ms": 600000 }
+      ]
+    },
+
+    "lobby": {
+      "title": "Reception Hall", "art": "lobby",
+      "text": [
+        { "t": "A reception desk with the mugs still on it. Coats on hooks. A faded rota with the name 'Aldous' on every row.", "when": {} },
+        { "t": "The lamps are dead. A cold, steady hum comes up through the floor.", "when": { "notFlags": ["power_on"] } },
+        { "t": "The station lamps burn a low, honeyed yellow. The hum has become deeper, more settled.", "when": { "flags": ["power_on"] } },
+        { "t": "The floor shivers. Dust sifts from the ceiling in thin gold threads.", "when": { "vibrationAtLeast": 4 } }
+      ],
+      "choices": [
+        { "id": "to_records", "label": "Records room", "effects": [{ "type": "goto", "scene": "records" }], "ms": 300000 },
+        { "id": "to_specimen", "label": "Specimen hall", "effects": [{ "type": "goto", "scene": "specimen_hall" }], "ms": 300000 },
+        { "id": "to_generator", "label": "Generator room", "effects": [{ "type": "goto", "scene": "generator" }], "ms": 300000 },
+        { "id": "to_stairs", "label": "Service stairwell (lamps lit)", "when": { "flags": ["power_on"] }, "effects": [{ "type": "goto", "scene": "stairs" }], "ms": 300000 },
+        { "id": "to_crawl", "label": "East crawlspace behind the collapsed wing", "when": { "docs": ["maintenance_note"] }, "effects": [{ "type": "goto", "scene": "collapsed_wing" }], "ms": 600000 },
+        { "id": "take_cone", "label": "Take the copper cone from its hook", "when": { "notFlags": ["cone_taken"] }, "effects": [{ "type": "object", "id": "foyer_cone" }, { "type": "setFlag", "flag": "cone_taken", "forHours": 96 }], "ms": 300000 },
+        { "id": "to_airlock", "label": "Back out to the airlock", "effects": [{ "type": "goto", "scene": "airlock" }], "ms": 300000 }
+      ]
+    },
+
+    "records": {
+      "title": "Records Room", "art": "records",
+      "text": [
+        { "t": "Floor-to-ceiling shelving, bowed with ledgers. A single ledger lies open on the desk to a page of unfinished arithmetic. The shelves lean, very slightly, toward you." }
+      ],
+      "choices": [
+        { "id": "read_logs", "label": "Read the station logs", "when": { "notDocs": ["log_day41"] }, "effects": [{ "type": "document", "id": "log_day41" }], "ms": 600000 },
+        { "id": "read_maintenance", "label": "Rifle the maintenance cabinet", "when": { "notDocs": ["maintenance_note"] }, "effects": [{ "type": "document", "id": "maintenance_note" }], "ms": 900000 },
+        { "id": "read_valves", "label": "Check the generator binder", "when": { "notDocs": ["valve_sequence"] }, "effects": [{ "type": "document", "id": "valve_sequence" }], "ms": 900000 },
+        {
+          "id": "search_shelves", "label": "Search the high shelves (unsteady)", "when": { "notFlags": ["shelves_searched"] },
+          "effects": [{ "type": "check", "attribute": "agility", "difficulty": 5, "who": "best",
+            "success": [{ "type": "text", "text": "You find a ceramic capsule filed behind the ledgers, and a typed memo clipped to a stone." }, { "type": "object", "id": "capsule_records" }, { "type": "document", "id": "resonance_memo" }, { "type": "document", "id": "capsule_reader_note" }, { "type": "setFlag", "flag": "shelves_searched", "forHours": 72 }],
+            "failure": [{ "type": "text", "text": "A shelf comes down. You are struck, but you also notice a typed memo." }, { "type": "hurt", "amount": 4, "damageType": "blunt", "target": "random", "injuryChance": 0.2 }, { "type": "noise", "amount": 1 }, { "type": "document", "id": "resonance_memo" }] }],
+          "ms": 1800000
+        },
+        { "id": "back", "label": "Back to the hall", "effects": [{ "type": "goto", "scene": "lobby" }], "ms": 300000 }
+      ]
+    },
+
+    "specimen_hall": {
+      "title": "Specimen Hall", "art": "specimen_hall",
+      "text": [
+        { "t": "Rows of tall glass jars, most broken. The floor is an inch deep in cold, clear water that has no source. Some of the jars are not empty." },
+        { "t": "Something small and root-like sits among the broken glass. It is very still. You do not feel noticed. This makes you feel noticed.", "when": { "notFlags": ["rootlings_cleared", "rootlings_avoided"] } }
+      ],
+      "choices": [
+        { "id": "read_labels", "label": "Read the jar labels", "when": { "notDocs": ["jar_labels"] }, "effects": [{ "type": "document", "id": "jar_labels" }], "ms": 300000 },
+        {
+          "id": "sneak_past", "label": "Tiptoe past the still shapes", "when": { "notFlags": ["rootlings_cleared", "rootlings_avoided"] },
+          "effects": [{ "type": "check", "attribute": "agility", "difficulty": 5, "who": "party",
+            "success": [{ "type": "text", "text": "You step around it, very slowly, and it does not move. It does not move so hard you can hear it." }, { "type": "setFlag", "flag": "rootlings_avoided", "forHours": 24 }],
+            "failure": [{ "type": "text", "text": "A heel catches glass. The shape, very gently, unfolds." }, { "type": "encounter", "group": "rootling_patch", "onVictory": [{ "type": "setFlag", "flag": "rootlings_cleared", "forHours": 48 }], "onEscape": [{ "type": "setFlag", "flag": "rootlings_avoided", "forHours": 6 }] }] }],
+          "ms": 900000
+        },
+        {
+          "id": "disturb", "label": "Poke it with the pry-bar", "when": { "notFlags": ["rootlings_cleared"] },
+          "effects": [{ "type": "encounter", "group": "rootling_patch", "onVictory": [{ "type": "setFlag", "flag": "rootlings_cleared", "forHours": 48 }] }], "ms": 300000
+        },
+        { "id": "take_flake", "label": "Check the tipped jar", "when": { "notFlags": ["hall_taken"] }, "effects": [{ "type": "object", "id": "hall_membrane" }, { "type": "setFlag", "flag": "hall_taken", "forHours": 48 }], "ms": 600000 },
+        { "id": "greenhouse", "label": "The glasshouse annex", "effects": [{ "type": "goto", "scene": "greenhouse" }], "ms": 300000 },
+        { "id": "back", "label": "Back to the hall", "effects": [{ "type": "goto", "scene": "lobby" }], "ms": 300000 }
+      ]
+    },
+
+    "greenhouse": {
+      "title": "Glasshouse Annex", "art": "greenhouse",
+      "text": [
+        { "t": "A warm glasshouse, steamed up from the inside. Tables of tended glowcaps. In the far corner, a single tall pale flower is saying a name softly, over and over." },
+        { "t": "The flower is quiet. Its petals are folded back like a hand that has stopped.", "when": { "flags": ["bloom_cleared"] } }
+      ],
+      "choices": [
+        { "id": "read_diary", "label": "Read the botanist's diary", "when": { "notDocs": ["botanist_diary"] }, "effects": [{ "type": "document", "id": "botanist_diary" }], "ms": 600000 },
+        { "id": "approach_voice", "label": "Walk toward the voice", "when": { "notFlags": ["bloom_cleared"] },
+          "effects": [{ "type": "encounter", "group": "whisper_bloom_solo", "onVictory": [{ "type": "setFlag", "flag": "bloom_cleared", "forHours": 72 }] }], "ms": 600000 },
+        { "id": "harvest", "label": "Take the glowcaps", "when": { "flags": ["bloom_cleared"], "notFlags": ["glowcaps_taken"] }, "effects": [{ "type": "object", "id": "greenhouse_glowcap" }, { "type": "setFlag", "flag": "glowcaps_taken", "forHours": 48 }], "ms": 600000 },
+        { "id": "back", "label": "Back to the specimen hall", "effects": [{ "type": "goto", "scene": "specimen_hall" }], "ms": 300000 }
+      ]
+    },
+
+    "generator": {
+      "title": "Generator Room", "art": "generator",
+      "text": [
+        { "t": "A brass generator the size of a coach. It is cold. Pipes enter and exit the walls in a way that looks, from certain angles, like veins." },
+        { "t": "Dials flicker. The whole room thrums, softly, in time with something under the floor.", "when": { "flags": ["power_on"] } }
+      ],
+      "choices": [
+        {
+          "id": "cold_start", "label": "Follow the cold-start valve sequence", "when": { "notFlags": ["power_on"], "docs": ["valve_sequence"] },
+          "effects": [{ "type": "text", "text": "Valve three. Valve one. Valve four. The generator coughs, then settles into a low, steady purr. The building barely shivers." }, { "type": "setFlag", "flag": "power_on" }, { "type": "noise", "amount": 1 }], "ms": 1200000
+        },
+        {
+          "id": "throw_breaker", "label": "Throw the main breaker", "when": { "notFlags": ["power_on"] },
+          "effects": [{ "type": "text", "text": "The breaker slams home. Every lamp in the building wakes at once. The floor rolls like the back of an animal." }, { "type": "setFlag", "flag": "power_on" }, { "type": "noise", "amount": 4 }, { "type": "hurt", "amount": 3, "damageType": "blunt", "target": "random" }], "ms": 300000
+        },
+        { "id": "shut_down", "label": "Shut the generator down, carefully", "when": { "flags": ["power_on"] }, "effects": [{ "type": "text", "text": "The lamps die one by one. Somewhere very far below, something lets out a breath it did not know it was holding." }, { "type": "clearFlag", "flag": "power_on" }, { "type": "noise", "amount": -2 }], "ms": 900000 },
+        { "id": "back", "label": "Back to the hall", "effects": [{ "type": "goto", "scene": "lobby" }], "ms": 300000 }
+      ]
+    },
+
+    "stairs": {
+      "title": "Service Stairwell", "art": "stairs",
+      "text": [
+        { "t": "A narrow spiral down. The handrails are lit from within by a faint amber glow. The warmth coming up is the wrong kind of warm." }
+      ],
+      "choices": [
+        { "id": "descend", "label": "Go down, quietly", "effects": [{ "type": "noise", "amount": 1 }, { "type": "goto", "scene": "lower_gallery" }], "ms": 1200000 },
+        { "id": "up", "label": "Back up to the hall", "effects": [{ "type": "goto", "scene": "lobby" }], "ms": 300000 }
+      ]
+    },
+
+    "collapsed_wing": {
+      "title": "Collapsed Wing", "art": "collapsed_wing",
+      "text": [
+        { "t": "The east wing has folded in on itself. A narrow gap leads down between two slabs of floor. A theodolite lies where someone abandoned it." }
+      ],
+      "choices": [
+        { "id": "take_survey", "label": "Take the dropped survey instrument", "when": { "notFlags": ["survey_taken"] }, "effects": [{ "type": "object", "id": "survey_crawl" }, { "type": "setFlag", "flag": "survey_taken", "forHours": 72 }], "ms": 600000 },
+        {
+          "id": "crawl", "label": "Crawl down the crack", "when": {},
+          "effects": [{ "type": "check", "attribute": "agility", "difficulty": 6, "who": "party",
+            "success": [{ "type": "text", "text": "You wriggle down in total silence. The air gets warmer." }, { "type": "goto", "scene": "lower_gallery" }],
+            "failure": [{ "type": "text", "text": "You wedge, slip and fall the last metre into the gallery. The echo is enormous." }, { "type": "hurt", "amount": 4, "damageType": "blunt", "target": "random", "injuryChance": 0.15 }, { "type": "noise", "amount": 2 }, { "type": "goto", "scene": "lower_gallery" }] }], "ms": 1800000
+        },
+        { "id": "back", "label": "Back to the hall", "effects": [{ "type": "goto", "scene": "lobby" }], "ms": 600000 }
+      ]
+    },
+
+    "lower_gallery": {
+      "title": "Lower Gallery", "art": "gallery",
+      "text": [
+        { "t": "A long glass-walled gallery. The far wall is not a wall. It rises and falls, very slowly. Pipes from the station run directly into it and are gently overgrown." },
+        { "t": "A thin, steady note hangs in the air. It makes your fillings ache.", "when": { "vibrationAtLeast": 4 } },
+        { "t": "The wall's breathing quickens. Water in the pipes has started to knock.", "when": { "vibrationAtLeast": 7 } },
+        { "t": "The Sleeper has turned in its sleep. The gallery is a different shape than it was. Nothing is moving yet.", "when": { "flags": ["sleeper_stirred"] } }
+      ],
+      "choices": [
+        { "id": "read_log", "label": "Read the observation log", "when": { "notDocs": ["observation_log"] }, "effects": [{ "type": "document", "id": "observation_log" }], "ms": 900000 },
+        {
+          "id": "cross", "label": "Cross the gallery, silently, to the stasis alcove", "when": { "notFlags": ["sleeper_stirred"] },
+          "effects": [{ "type": "check", "attribute": "agility", "difficulty": 6, "who": "party",
+            "success": [{ "type": "text", "text": "You place every foot like a promise. The wall breathes in, and you are across." }, { "type": "goto", "scene": "alcove" }],
+            "failure": [{ "type": "text", "text": "A loose tile rings under your boot. The wall hesitates in mid-breath." }, { "type": "noise", "amount": 3 }, { "type": "goto", "scene": "alcove" }] }], "ms": 1800000
+        },
+        { "id": "tap_wall", "label": "Tap the wall, just once, to see what happens", "effects": [{ "type": "text", "text": "You tap. It is an extremely bad idea. The sound goes in and does not come back." }, { "type": "noise", "amount": 6 }], "ms": 300000 },
+        { "id": "up", "label": "Climb back up", "effects": [{ "type": "noise", "amount": 0 }, { "type": "goto", "scene": "lobby" }], "ms": 1200000 }
+      ]
+    },
+
+    "alcove": {
+      "title": "Stasis Alcove", "art": "alcove",
+      "text": [
+        { "t": "A small, bright alcove set into the glass. A stasis case on a pedestal. Whatever is in it is keeping time with the wall." }
+      ],
+      "choices": [
+        { "id": "read_case", "label": "Read the case label", "when": { "notDocs": ["case_label"] }, "effects": [{ "type": "document", "id": "case_label" }], "ms": 600000 },
+        {
+          "id": "lift_organ", "label": "Lift the metallic organ from its case", "when": { "notFlags": ["organ_taken"] },
+          "effects": [{ "type": "check", "attribute": "wits", "difficulty": 6, "who": "best",
+            "success": [{ "type": "text", "text": "The case sighs open. The organ is warm in your hand, and, for one second, it beats with you." }, { "type": "object", "id": "organ_case" }, { "type": "setFlag", "flag": "organ_taken", "forHours": 336 }, { "type": "noise", "amount": 2 }],
+            "failure": [{ "type": "text", "text": "The case catches. It clatters shut. The wall, very slowly, stops breathing." }, { "type": "noise", "amount": 4 }] }], "ms": 1800000
+        },
+        { "id": "back", "label": "Back to the gallery", "effects": [{ "type": "goto", "scene": "lower_gallery" }], "ms": 1200000 }
+      ]
+    }
+  }
+}

@@ -1,0 +1,553 @@
+{
+  "id": "luminous_verge",
+  "name": "The Luminous Verge",
+  "intro": "The first accessible region of the Pit. Something down here keeps the lights on.",
+  "map": {
+    "legend": {
+      "@": "landing",
+      "F": "fungal_forest",
+      "R": "root_hollow",
+      "L": "lake_shore",
+      "S": "ruined_station",
+      "C": "cavern",
+      "X": "collapsed_install",
+      "B": "bio_growth",
+      "~": "deep_water",
+      "#": "rock"
+    },
+    "rows": [
+      "#FFRR#CC#",
+      "FFRR~~CXC",
+      "FFFL~~LSC",
+      "F@FLLLLSX",
+      "RFFL~~BCC",
+      "RRFB~#BC#",
+      "#RRB##CX#"
+    ],
+    "start": "1,3",
+    "names": {
+      "1,3": "Landing Shelf",
+      "7,2": "Vesper Approach",
+      "7,3": "Vesper Loading Dock",
+      "8,3": "Slumped Gantry",
+      "3,2": "Drowned Boardwalk",
+      "6,1": "Humming Throat",
+      "3,5": "Thornroot Rise"
+    }
+  },
+  "terrains": {
+    "landing": {
+      "name": "Landing Shelf",
+      "safe": true,
+      "searchable": false,
+      "passable": true,
+      "blurb": "A lamplit ledge where the lift cable ends. The only place in the Verge that feels like somebody's home."
+    },
+    "deep_water": {
+      "name": "Still Water",
+      "passable": false,
+      "blurb": "Black water, glass-flat. Small lights drift beneath it."
+    },
+    "rock": {
+      "name": "Solid Rock",
+      "passable": false,
+      "blurb": "Wall."
+    },
+    "fungal_forest": {
+      "name": "Fungal Forest",
+      "capacity": 8,
+      "regenPerDay": 2,
+      "encounterChance": 0.32,
+      "names": [
+        "Glowcap Grove",
+        "Soft Canopy",
+        "Pale Stand",
+        "Mushroom Cathedral",
+        "The Dripping Understorey"
+      ],
+      "blurb": "Towering caps leak pale light. The air tastes like wet coins and bread.",
+      "mods": {
+        "commonRelic": 0.6,
+        "specimen": 2.2,
+        "clue": 1.1,
+        "uncommonRelic": 1.0
+      },
+      "pools": {
+        "commonRelic": {
+          "fossilized_seed": 3,
+          "mechanical_beetle": 1,
+          "cracked_observation_lens": 1,
+          "ceramic_memory_capsule": 1
+        },
+        "specimen": {
+          "glowcap_cluster": 4,
+          "pale_moss_scraping": 3,
+          "bone_lichen": 2,
+          "membrane_flake": 1
+        },
+        "clue": {
+          "grazer_tracks": 3,
+          "midge_light": 3,
+          "survey_markings": 2,
+          "lamp_trail": 2,
+          "bloom_voices": 2
+        },
+        "uncommonRelic": {
+          "mothglass_pendant": 3,
+          "resonance_stone": 1
+        }
+      },
+      "encounters": {
+        "mossback_solo": 4,
+        "midge_swarm": 3,
+        "pale_grazer_solo": 3,
+        "whisper_bloom_solo": 1
+      }
+    },
+    "root_hollow": {
+      "name": "Root Hollow",
+      "capacity": 7,
+      "regenPerDay": 2,
+      "encounterChance": 0.34,
+      "confined": true,
+      "names": [
+        "Gnarl Tunnel",
+        "Under-Root Gallery",
+        "The Knuckle",
+        "Cradle of Roots",
+        "Hollow Below the Hollow"
+      ],
+      "blurb": "Roots as thick as sewer mains arch overhead. Some of them are warm.",
+      "mods": {
+        "commonRelic": 0.9,
+        "specimen": 1.6,
+        "clue": 1.0,
+        "uncommonRelic": 0.8
+      },
+      "pools": {
+        "commonRelic": {
+          "fossilized_seed": 3,
+          "mechanical_beetle": 2,
+          "old_survey_instrument": 1
+        },
+        "specimen": {
+          "root_nodule": 4,
+          "pale_moss_scraping": 2,
+          "bone_lichen": 2
+        },
+        "clue": {
+          "survey_markings": 2,
+          "grazer_tracks": 1,
+          "skitter_scrapes": 2,
+          "lamp_trail": 2
+        },
+        "uncommonRelic": {
+          "mothglass_pendant": 1,
+          "resonance_stone": 2
+        }
+      },
+      "encounters": {
+        "rootling_patch": 5,
+        "mossback_solo": 2,
+        "pale_grazer_solo": 2,
+        "midge_swarm": 1
+      }
+    },
+    "lake_shore": {
+      "name": "Lake Shore",
+      "capacity": 8,
+      "regenPerDay": 2.5,
+      "encounterChance": 0.28,
+      "names": [
+        "Lantern Shallows",
+        "Mirror Strand",
+        "The Slow Beach",
+        "Drift Flats",
+        "Glasswater Edge"
+      ],
+      "blurb": "The lake is the only still thing in the Verge. It reflects a ceiling that is not there.",
+      "mods": {
+        "commonRelic": 1.0,
+        "specimen": 1.2,
+        "clue": 1.2,
+        "uncommonRelic": 1.0
+      },
+      "pools": {
+        "commonRelic": {
+          "cracked_observation_lens": 2,
+          "ceramic_memory_capsule": 3,
+          "fossilized_seed": 1,
+          "copper_listening_cone": 1
+        },
+        "specimen": {
+          "lakewater_vial": 4,
+          "membrane_flake": 3,
+          "bone_lichen": 1
+        },
+        "clue": {
+          "survey_markings": 3,
+          "lamp_trail": 3,
+          "midge_light": 2,
+          "researcher_note": 1
+        },
+        "uncommonRelic": {
+          "mothglass_pendant": 2,
+          "resonance_stone": 2
+        }
+      },
+      "encounters": {
+        "pale_grazer_solo": 4,
+        "mossback_solo": 3,
+        "midge_swarm": 3
+      }
+    },
+    "ruined_station": {
+      "name": "Abandoned Station",
+      "capacity": 6,
+      "regenPerDay": 1.5,
+      "encounterChance": 0.33,
+      "names": [
+        "Pump House",
+        "Dead Switchyard",
+        "Wire Garden",
+        "Instrument Shed",
+        "Cold Mess Hall"
+      ],
+      "blurb": "Brass and bakelite, furred with soft grey growth. A kettle is still on the stove.",
+      "mods": {
+        "commonRelic": 1.5,
+        "specimen": 0.4,
+        "clue": 1.4,
+        "uncommonRelic": 1.5
+      },
+      "pools": {
+        "commonRelic": {
+          "copper_listening_cone": 3,
+          "cracked_observation_lens": 3,
+          "old_survey_instrument": 3,
+          "ceramic_memory_capsule": 3,
+          "mechanical_beetle": 2,
+          "fossilized_seed": 0.5
+        },
+        "specimen": {
+          "membrane_flake": 2,
+          "bone_lichen": 2,
+          "pale_moss_scraping": 1
+        },
+        "clue": {
+          "survey_markings": 2,
+          "researcher_note": 4,
+          "sleeper_tremor": 3,
+          "lamp_trail": 1
+        },
+        "uncommonRelic": {
+          "mothglass_pendant": 1,
+          "resonance_stone": 2
+        }
+      },
+      "encounters": {
+        "midge_swarm": 4,
+        "mossback_solo": 2,
+        "skitter_single": 2
+      }
+    },
+    "cavern": {
+      "name": "Natural Cavern",
+      "capacity": 8,
+      "regenPerDay": 2,
+      "encounterChance": 0.4,
+      "names": [
+        "Echo Bowl",
+        "Dripstone Run",
+        "The Wide Dark",
+        "Crystal Throat",
+        "Lowing Chamber"
+      ],
+      "blurb": "Stone that was never touched by hands. Your footsteps come back a half-second late and slightly wrong.",
+      "mods": {
+        "commonRelic": 0.9,
+        "specimen": 1.0,
+        "clue": 0.9,
+        "uncommonRelic": 1.2
+      },
+      "pools": {
+        "commonRelic": {
+          "mechanical_beetle": 2,
+          "old_survey_instrument": 2,
+          "fossilized_seed": 2,
+          "cracked_observation_lens": 1
+        },
+        "specimen": {
+          "bone_lichen": 3,
+          "membrane_flake": 2,
+          "lakewater_vial": 1,
+          "root_nodule": 1
+        },
+        "clue": {
+          "skitter_scrapes": 4,
+          "sleeper_tremor": 2,
+          "lamp_trail": 1,
+          "grazer_tracks": 1
+        },
+        "uncommonRelic": {
+          "resonance_stone": 3,
+          "mothglass_pendant": 1
+        }
+      },
+      "encounters": {
+        "glassjaw_single": 4,
+        "mossback_solo": 2,
+        "midge_swarm": 2,
+        "pale_grazer_solo": 2
+      }
+    },
+    "collapsed_install": {
+      "name": "Collapsed Installation",
+      "capacity": 6,
+      "regenPerDay": 1.5,
+      "encounterChance": 0.4,
+      "confined": true,
+      "names": [
+        "Fallen Gallery",
+        "Bent Girder Maze",
+        "Pressure Door Tomb",
+        "The Slumped Lab",
+        "Sealed Annex (Unsealed)"
+      ],
+      "blurb": "Floors have become ceilings. A ledger lies open to a page of unfinished arithmetic.",
+      "mods": {
+        "commonRelic": 1.4,
+        "specimen": 0.5,
+        "clue": 1.3,
+        "uncommonRelic": 1.3
+      },
+      "pools": {
+        "commonRelic": {
+          "mechanical_beetle": 3,
+          "old_survey_instrument": 3,
+          "copper_listening_cone": 2,
+          "ceramic_memory_capsule": 1,
+          "cracked_observation_lens": 1
+        },
+        "specimen": {
+          "membrane_flake": 2,
+          "bone_lichen": 2
+        },
+        "clue": {
+          "researcher_note": 4,
+          "sleeper_tremor": 3,
+          "survey_markings": 1
+        },
+        "uncommonRelic": {
+          "resonance_stone": 3,
+          "mothglass_pendant": 1
+        }
+      },
+      "encounters": {
+        "glassjaw_single": 3,
+        "rootling_patch": 2,
+        "midge_swarm": 3,
+        "mossback_solo": 1
+      }
+    },
+    "bio_growth": {
+      "name": "Strange Growth",
+      "capacity": 6,
+      "regenPerDay": 1.5,
+      "encounterChance": 0.45,
+      "names": [
+        "The Breathing Wall",
+        "Velvet Warren",
+        "Tumour Garden",
+        "Lace Cathedral",
+        "Soft Sink"
+      ],
+      "blurb": "Something grew here faster than anything should. It looks pleased about it.",
+      "mods": {
+        "commonRelic": 0.7,
+        "specimen": 2.5,
+        "clue": 1.2,
+        "uncommonRelic": 1.4
+      },
+      "pools": {
+        "commonRelic": {
+          "fossilized_seed": 4,
+          "ceramic_memory_capsule": 1,
+          "cracked_observation_lens": 1
+        },
+        "specimen": {
+          "membrane_flake": 4,
+          "glowcap_cluster": 2,
+          "root_nodule": 2,
+          "bone_lichen": 1
+        },
+        "clue": {
+          "bloom_voices": 4,
+          "sleeper_tremor": 2,
+          "midge_light": 1
+        },
+        "uncommonRelic": {
+          "mothglass_pendant": 3,
+          "resonance_stone": 1
+        }
+      },
+      "encounters": {
+        "whisper_bloom_solo": 4,
+        "midge_swarm": 3,
+        "rootling_patch": 2,
+        "pale_grazer_solo": 1
+      }
+    }
+  },
+  "encounterGroups": {
+    "mossback_solo": {
+      "name": "A Mossback",
+      "members": [
+        "mossback"
+      ]
+    },
+    "midge_swarm": {
+      "name": "A Lantern Midge swarm",
+      "members": [
+        {
+          "id": "lantern_midge",
+          "count": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    "rootling_patch": {
+      "name": "A patch of Rootlings",
+      "members": [
+        {
+          "id": "rootling",
+          "count": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "glassjaw_single": {
+      "name": "A Glassjaw Skitter",
+      "members": [
+        "glassjaw_skitter"
+      ]
+    },
+    "skitter_single": {
+      "name": "A Glassjaw Skitter",
+      "members": [
+        "glassjaw_skitter"
+      ]
+    },
+    "pale_grazer_solo": {
+      "name": "A Pale Grazer",
+      "members": [
+        "pale_grazer"
+      ]
+    },
+    "whisper_bloom_solo": {
+      "name": "A Whisper Bloom",
+      "members": [
+        "whisper_bloom"
+      ]
+    },
+    "the_sleeper_room": {
+      "name": "The Sleeper",
+      "members": [
+        "the_sleeper"
+      ],
+      "special": true,
+      "objective": {
+        "type": "escape",
+        "required": 3
+      },
+      "awake": true
+    }
+  },
+  "searchText": {
+    "nothing": [
+      "You turn over damp stones and peer into hollow things. Nothing here is willing to be found.",
+      "Two hours of patient looking. The Verge looks back, politely, and gives nothing away.",
+      "A lot of lichen, a lot of dripping. Not one thing worth the carrying.",
+      "You find a boot-print that is not yours. It is old. It leads nowhere."
+    ],
+    "commonRelic": [
+      "Something square and man-made glints under the growth.",
+      "Your lamp catches brass where there should be only stone."
+    ],
+    "specimen": [
+      "A living thing worth keeping, if you can keep it alive.",
+      "You tease a sample loose with the handle of your knife. It twitches, then settles."
+    ],
+    "clue": [
+      "Not an object. A trace. Someone, or something, was here and left a message in how they moved."
+    ],
+    "uncommonRelic": [
+      "It is warm. Nothing else down here is warm in quite that way."
+    ]
+  },
+  "clues": {
+    "survey_markings": {
+      "title": "Faded survey markings",
+      "text": "A painted chevron on a root, and beside it 'V-9'. Someone cared enough to mark a path. It points east, toward a station on the far side of the lake shore.",
+      "reveals": {
+        "location": "station_vesper"
+      }
+    },
+    "lamp_trail": {
+      "title": "A trail of dead lamps",
+      "text": "Brass lamps hung at regular intervals from the roots, every one out. Whoever lit this path expected to walk it again."
+    },
+    "researcher_note": {
+      "title": "Waterlogged field note",
+      "text": "'Day 38. Instruments disagree on depth again. Dr Aldous says the floor is thicker than it ought to be and I say the floor is breathing. We have stopped arguing about it.'",
+      "reveals": {
+        "location": "station_vesper"
+      }
+    },
+    "grazer_tracks": {
+      "title": "Broad, patient tracks",
+      "text": "Wide hoofprints, unhurried, circling a stand of caps. Whatever made them was grazing. Nothing here suggests it ever wanted a fight.",
+      "bestiary": {
+        "creature": "pale_grazer",
+        "note": "Peaceful unless pressed into a corner. Leave it a way out."
+      }
+    },
+    "midge_light": {
+      "title": "Scorched midge husks",
+      "text": "Hundreds of tiny husks around an old lamp socket, all facing the glass. They did not stop coming even when it burned them.",
+      "bestiary": {
+        "creature": "lantern_midge",
+        "note": "Drawn to light and heat. A lit lamp makes you the target."
+      }
+    },
+    "skitter_scrapes": {
+      "title": "Glass-bright scrapes",
+      "text": "Deep scrapes in the stone, each ending in a pocket of shed crystal. The pattern repeats: a long lunge, then a short stagger. It never learned to hide the stagger.",
+      "bestiary": {
+        "creature": "glassjaw_skitter",
+        "note": "Hits hard first, then needs a moment to recover. Strike during the recovery."
+      }
+    },
+    "bloom_voices": {
+      "title": "Voices, but no one",
+      "text": "You hear your name, very clearly, from a patch of pale petals. You are fairly sure you have not told anyone your name down here.",
+      "bestiary": {
+        "creature": "whisper_bloom",
+        "note": "The voices are bait. Heat and loud noise disrupt it."
+      }
+    },
+    "sleeper_tremor": {
+      "title": "The floor hums",
+      "text": "A steady low note, felt in the teeth. Puddles shiver in rings. Every document you have read about this place mentions the 'quiet down below', and nobody says it is empty.",
+      "bestiary": {
+        "creature": "the_sleeper",
+        "note": "It reacts to vibration. Do not hit things, hum things, or switch things on near it."
+      }
+    }
+  },
+  "specimenText": {}
+}

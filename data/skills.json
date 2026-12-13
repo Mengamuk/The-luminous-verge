@@ -1,0 +1,99 @@
+{
+  "_doc": "Player skills. Weapons and tools grant skills (items.json). target: enemy | allEnemies | self | ally | allAllies | randomEnemy. damageType 'weapon' uses the equipped weapon type.",
+  "attack": {
+    "name": "Attack",
+    "kind": "attack",
+    "target": "enemy",
+    "damageType": "weapon",
+    "power": 1.0,
+    "cost": 0,
+    "text": "A plain strike with whatever is in hand.",
+    "log": "{actor} strikes {target}."
+  },
+  "heavy_blow": {
+    "name": "Heavy Blow",
+    "kind": "attack",
+    "target": "enemy",
+    "damageType": "weapon",
+    "power": 1.7,
+    "accuracy": -0.1,
+    "cost": 3,
+    "priority": -1,
+    "text": "Winds up, and lands it. Slow but hard-hitting.",
+    "log": "{actor} winds up and swings hard at {target}."
+  },
+  "pry_loose": {
+    "name": "Pry Loose",
+    "kind": "heal",
+    "target": "ally",
+    "amount": 0,
+    "cure": [
+      "rooted",
+      "pinned"
+    ],
+    "cost": 1,
+    "priority": 1,
+    "text": "Levers a friend out of whatever has hold of them.",
+    "log": "{actor} levers {target} loose."
+  },
+  "quick_jab": {
+    "name": "Quick Jab",
+    "kind": "attack",
+    "target": "enemy",
+    "damageType": "weapon",
+    "power": 0.85,
+    "accuracy": 0.08,
+    "critBonus": 0.12,
+    "cost": 1,
+    "priority": 1,
+    "text": "Fast and exact. Goes before slower things.",
+    "log": "{actor} jabs at {target}."
+  },
+  "cut_free": {
+    "name": "Cut Free",
+    "kind": "heal",
+    "target": "ally",
+    "amount": 0,
+    "cure": [
+      "rooted",
+      "pinned",
+      "entranced"
+    ],
+    "cost": 1,
+    "priority": 1,
+    "text": "Slices through roots and bad ideas alike.",
+    "log": "{actor} cuts {target} free."
+  },
+  "lantern_flare": {
+    "name": "Lantern Flare",
+    "kind": "attack",
+    "target": "allEnemies",
+    "damageType": "heat",
+    "flatPower": 4,
+    "accuracy": 0.15,
+    "cost": 2,
+    "statuses": [
+      {
+        "id": "disoriented",
+        "chance": 0.45,
+        "duration": 2
+      }
+    ],
+    "requiresTool": "light",
+    "text": "Opens the hood all the way. Bright, hot, and very popular with moths.",
+    "log": "{actor} flings the lamp hood wide. Light and heat flood the room."
+  },
+  "steady_breath": {
+    "name": "Steady Breath",
+    "kind": "heal",
+    "target": "self",
+    "amount": 7,
+    "cure": [
+      "disoriented"
+    ],
+    "cost": 2,
+    "priority": 0,
+    "text": "A long breath, held, released. Heals a little. Clears the head.",
+    "log": "{actor} takes a slow, steadying breath."
+  }
+}

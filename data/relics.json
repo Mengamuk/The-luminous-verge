@@ -1,0 +1,244 @@
+{
+  "_doc": "Relics are individual objects. Knowledge is tracked per character per relic type: description is always visible, lore[] is revealed by knowledge level, and ability/passive only exists in the UI once knowledge >= minKnowledge. Some relics are deliberately useless.",
+  "copper_listening_cone": {
+    "name": "Copper Listening Cone",
+    "rarity": "common",
+    "art": "cone",
+    "description": "A flared copper horn on a short wooden grip, green at the seams. Warm to the touch for no good reason.",
+    "knowledge": {
+      "initial": 1,
+      "max": 3
+    },
+    "lore": [
+      "A brass tag on the grip reads: PROPERTY OF STATION V-9, ACOUSTICS.",
+      "Held to a wall or a creature, it brings out whatever is about to move before it moves. Hold still and it hears intent.",
+      "Researchers' margin note: 'It does not amplify sound. It amplifies *decisions*. I stopped using it near the lower gallery.'"
+    ],
+    "ability": {
+      "id": "listen",
+      "name": "Listen",
+      "minKnowledge": 1,
+      "usesPerCombat": 2,
+      "instant": true,
+      "text": "Press it to the ground. Free action: reveals what every enemy intends to do this round.",
+      "effect": {
+        "type": "reveal_intent"
+      }
+    }
+  },
+  "cracked_observation_lens": {
+    "name": "Cracked Observation Lens",
+    "rarity": "common",
+    "art": "lens",
+    "description": "A thick optical lens in a brass ring, split across one quarter. Things seen through the crack are not quite where they should be.",
+    "knowledge": {
+      "initial": 1,
+      "max": 3
+    },
+    "lore": [
+      "Heavy glass. The crack catches light like a held breath.",
+      "Look through the good half and a creature's body shows what it is vulnerable to. The cracked half only shows part of the truth.",
+      "Mounted in a ring stamped with the letters 'V-9 Entomology'. The crack, a note says, was 'already there when we found it.'"
+    ],
+    "ability": {
+      "id": "scrutinize",
+      "name": "Scrutinize",
+      "minKnowledge": 1,
+      "usesPerCombat": 3,
+      "instant": true,
+      "target": "enemy",
+      "text": "Free action: reveals one hidden resistance or weakness of a target (the cracked half hides the rest).",
+      "effect": {
+        "type": "reveal_property",
+        "count": 1
+      }
+    }
+  },
+  "mechanical_beetle": {
+    "name": "Mechanical Beetle",
+    "rarity": "common",
+    "art": "beetle",
+    "description": "A clockwork beetle the size of a fist, enamel shell chipped, one leg replaced with a hairpin. It buzzes when held. It is not clear who wound it.",
+    "knowledge": {
+      "initial": 1,
+      "max": 3
+    },
+    "lore": [
+      "A key-hole on its belly. It is already wound halfway.",
+      "Set down, it scuttles noisily away. Predators go after movement, and it has plenty.",
+      "Inside the shell, stamped in tiny letters: 'Do not leave running. It does not stop when asked.'"
+    ],
+    "ability": {
+      "id": "wind_beetle",
+      "name": "Wind the Beetle",
+      "minKnowledge": 1,
+      "usesPerCombat": 1,
+      "text": "Releases a decoy for 2 rounds. Most single-target attacks will chase the beetle instead.",
+      "effect": {
+        "type": "decoy",
+        "rounds": 2,
+        "pull": 0.75
+      }
+    }
+  },
+  "ceramic_memory_capsule": {
+    "name": "Ceramic Memory Capsule",
+    "rarity": "common",
+    "art": "capsule",
+    "description": "A sealed white ceramic cylinder, palm-sized, hairline-cracked at one end. Shaking it produces a faint tapping, like a very small person knocking to be let out.",
+    "knowledge": {
+      "initial": 0,
+      "max": 3
+    },
+    "lore": [
+      "Sealed with grey wax and a seal stamped with a small bird. Not a cup, a casket, or a lamp. Something that is meant to be opened by someone who knows how.",
+      "A reader's thumb-print would open it, if someone had the right reader. The tapping stops when it is held by a person who is thinking about something else.",
+      "(Research required. This function is not yet understood.)"
+    ],
+    "ability": null,
+    "future": "research: needs a reader of the V-9 pattern. Some capsules might be empty."
+  },
+  "fossilized_seed": {
+    "name": "Fossilized Seed",
+    "rarity": "common",
+    "art": "seed",
+    "description": "A seed the size of a plum, turned to dark stone. Spiral grooves run down it like the lines on a thumb.",
+    "knowledge": {
+      "initial": 0,
+      "max": 2
+    },
+    "lore": [
+      "It is heavy and very cold. Nothing about it is alive.",
+      "A researcher's tag on a similar specimen reads: 'Inert. Possibly never useful. Sentimental value.'"
+    ],
+    "ability": null,
+    "inert": true,
+    "future": "experimentation: could be a dud forever. That is allowed."
+  },
+  "old_survey_instrument": {
+    "name": "Old Survey Instrument",
+    "rarity": "common",
+    "art": "survey",
+    "description": "A brass theodolite with a bent sight and a dial scratched with chalk notations. The bubble in its level is stuck at one end.",
+    "knowledge": {
+      "initial": 1,
+      "max": 3
+    },
+    "lore": [
+      "Dials for bearing, depth and something labelled 'Resid.' that nobody has been able to explain.",
+      "Used correctly while searching, it reads the ground: whether the place has been picked over lately, or whether anything is left.",
+      "The 'Resid.' dial rises sharply near the lower levels of Station Vesper. Nobody wrote down why."
+    ],
+    "ability": null,
+    "passive": {
+      "id": "ground_reading",
+      "name": "Ground Reading",
+      "minKnowledge": 1,
+      "text": "While equipped, you can read how picked-over a tile is before searching it.",
+      "effect": {
+        "type": "reveal_tile_availability"
+      }
+    }
+  },
+  "mothglass_pendant": {
+    "name": "Mothglass Pendant",
+    "rarity": "uncommon",
+    "art": "pendant",
+    "description": "Smoked glass cut into the shape of a moth's wing and strung on waxed thread. Small, pale lights seem to follow it. They are not following you.",
+    "knowledge": {
+      "initial": 0,
+      "max": 3
+    },
+    "lore": [
+      "Hung from a neck, it draws small winged things. They land. They do not bite.",
+      "Raised in a calm hand, it gives off a dusky shimmer that quiets simple creatures for a few moments. Predators with real hunger are only partly fooled.",
+      "A scratched note on the clasp: 'Not a lure. A lullaby. Do not play it twice in a row.'"
+    ],
+    "ability": {
+      "id": "dusk_shimmer",
+      "name": "Dusk Shimmer",
+      "minKnowledge": 1,
+      "usesPerCombat": 1,
+      "text": "Attempts to soothe every enemy for 2 rounds. Simple creatures are easily calmed; predators resist.",
+      "effect": {
+        "type": "status",
+        "target": "allEnemies",
+        "statuses": [
+          {
+            "id": "soothed",
+            "chance": 0.85,
+            "duration": 2
+          }
+        ]
+      }
+    }
+  },
+  "resonance_stone": {
+    "name": "Resonance Stone",
+    "rarity": "uncommon",
+    "art": "stone",
+    "description": "A grey stone the shape of a sleeping animal, perfectly smooth. When you put it down it hums for slightly longer than it should.",
+    "knowledge": {
+      "initial": 1,
+      "max": 3
+    },
+    "lore": [
+      "Struck, it rings, and keeps ringing. The ringing is deeply unpleasant to flesh and dangerous in quiet rooms.",
+      "A hard strike drives a sonic pulse through everything nearby, rattling small things insensible. It is loud. Very loud.",
+      "(Not yet understood: 'counter-tone'. A second, quieter use. Research required.)"
+    ],
+    "ability": {
+      "id": "strike_stone",
+      "name": "Strike the Stone",
+      "minKnowledge": 1,
+      "usesPerCombat": 1,
+      "noise": 4,
+      "text": "A sonic pulse hits every enemy and may stun them. Extremely loud: dangerous near sleeping things.",
+      "effect": {
+        "type": "damage",
+        "target": "allEnemies",
+        "damageType": "sonic",
+        "power": 1.1,
+        "statuses": [
+          {
+            "id": "stunned",
+            "chance": 0.5,
+            "duration": 1
+          }
+        ]
+      }
+    },
+    "secondAbility": {
+      "id": "counter_tone",
+      "name": "Counter-tone",
+      "minKnowledge": 2,
+      "usesPerCombat": 1,
+      "instant": false,
+      "priority": 3,
+      "text": "Hums at the opposite pitch. Cancels the next loud thing that would hit you.",
+      "effect": {
+        "type": "counter_tone"
+      }
+    }
+  },
+  "unidentified_metallic_organ": {
+    "name": "Unidentified Metallic Organ",
+    "rarity": "rare",
+    "art": "organ",
+    "description": "A palm-sized lump of bronze-coloured metal, ridged and veined like a dried lung. It is clearly not a machine. It is clearly not an animal. It is wet on the inside.",
+    "knowledge": {
+      "initial": 0,
+      "max": 3
+    },
+    "lore": [
+      "It is still faintly warm. Sometimes, when you are very quiet, you feel it pulse once.",
+      "It pulses faster near the lower gallery of Station Vesper, as if it recognises somewhere.",
+      "(Research required. Function unknown.)"
+    ],
+    "ability": null,
+    "future": "research: a plausible key to the Pit's deeper layers. Placeholder: no mechanical effect yet.",
+    "reactsTo": [
+      "sleeper"
+    ]
+  }
+}
